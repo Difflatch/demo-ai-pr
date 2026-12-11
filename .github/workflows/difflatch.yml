@@ -1,0 +1,24 @@
+name: DiffLatch PR Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  difflatch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: Difflatch/difflatch-action@v0.2.0
+        with:
+          license-key: ${{ secrets.DIFFLATCH_LICENSE_KEY }}
+          fail-on: high
+          comment-pr: "true"
+          upload-sarif: "true"
