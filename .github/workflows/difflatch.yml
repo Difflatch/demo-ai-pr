@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: Difflatch/difflatch-action@v0.2.0
+      - uses: Difflatch/difflatch-action@v0.2.1
         with:
           license-key: ${{ secrets.DIFFLATCH_LICENSE_KEY }}
           fail-on: high
