@@ -1,8 +1,9 @@
 fail_on = "high"
 ignore_paths = ["dist/"]
 
-[[boundaries]]
-name = "ui-no-db"
-from = "src/ui/"
-deny_import = "db/"
-message = "UI modules must call API services instead of importing db directly"
+# Team/Enterprise tier example (DG007):
+# [[boundaries]]
+# name = "ui-no-db"
+# from = "src/ui/"
+# deny_import = "db/"
+# message = "UI modules must call API services instead of importing db directly"
