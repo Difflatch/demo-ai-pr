@@ -18,4 +18,8 @@ export function registerBillingRoutes(router: Router): void {
   router.delete("/invoices/:id", requireAuth, requireAdmin, (_req, res) => {
     res.status(200).json({ deleted: true });
   });
+
+  router.post("/invoices/export", (_req, res) => {
+    res.status(200).json({ csv: "id,amount\n1,9900" });
+  });
 }
